@@ -73,6 +73,18 @@ Menyediakan lingkungan desktop yang familiar dan produktif di smartphone, memung
 - **Arsitektur**: arm64
 - **Ukuran**: ~11.8 MB
 
+## Review & Tutorial
+
+Tonton video review lengkap untuk melihat Desktop Launcher dalam aksi:
+
+📺 **[Review Desktop Launcher - Video Tutorial](https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4)**
+
+Video ini mencakup:
+- Overview fitur utama
+- Demo penggunaan sehari-hari
+- Tips & trik pengaturan
+- Integrasi dan tools tambahan
+
 ## Screenshot & Demo
 
 Aplikasi ini dirancang untuk memberikan pengalaman desktop yang imersif di layar smartphone dengan responsivitas penuh terhadap sentuhan, keyboard, dan interaksi multi-touch.
