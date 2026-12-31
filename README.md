@@ -77,13 +77,21 @@ Menyediakan lingkungan desktop yang familiar dan produktif di smartphone, memung
 
 Tonton video review lengkap untuk melihat Desktop Launcher dalam aksi:
 
-📺 **[Review Desktop Launcher - Video Tutorial](https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4)**
+<div align="center">
+  <a href="https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4">
+    <img src="https://img.youtube.com/vi/0/maxresdefault.jpg" alt="Desktop Launcher Review" width="400">
+  </a>
+  
+  **[▶️ Play Video Review](https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4)**
+</div>
 
-Video ini mencakup:
+### Video Mencakup:
 - Overview fitur utama
 - Demo penggunaan sehari-hari
 - Tips & trik pengaturan
 - Integrasi dan tools tambahan
+
+> **Catatan**: Video dapat diputar langsung dengan mengklik tombol Play di atas, atau diunduh untuk ditonton offline.
 
 ## Screenshot & Demo
 
