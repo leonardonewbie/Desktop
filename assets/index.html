@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://vps-chatapp.tokenkoding.xyz wss://launcher-online.galirusdesktop.workers.dev blob: data:; img-src 'self' https://desk.local data: blob:; media-src https://desk.local; style-src 'self' 'unsafe-inline'; frame-src 'none'">
+<title>Desktop</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lock.css">
+<link rel="stylesheet" href="xterm.css">
+<link rel="stylesheet" href="term.css">
+</head>
+<body>
+<div id="desk"><div id="icons"></div><div id="dw"></div><div id="pets"><canvas id="petgl"></canvas></div><div id="windows"></div></div>
+<div id="start" class="panel"></div>
+<div id="quick" class="panel"></div>
+<div id="calendar" class="panel"></div>
+<div id="widgets" class="panel"></div>
+<div id="tasks" class="panel"></div>
+<div id="nhist" class="panel"></div>
+<nav id="bar">
+  <button id="bWidgets" class="tb" title="Widget"></button>
+  <div id="center"></div>
+  <div id="tray">
+    <button id="bQuick" class="tb wide"></button>
+    <button id="bClock" class="tb wide clock"></button>
+    <button id="bNotif" class="tb" title="Notifikasi"></button>
+    <button id="bShow" title="Tampilkan desktop"></button>
+  </div>
+</nav>
+<div id="menu"></div>
+<div id="modal"></div>
+<div id="upd-block" aria-hidden="true">
+  <div class="upd-card" role="dialog" aria-modal="true" aria-label="Pembaruan tersedia">
+    <div class="upd-icon">⬆</div>
+    <div class="upd-title">Update desktop versi baru</div>
+    <div class="upd-sub" id="upd-sub">Versi baru tersedia. Perbarui untuk melanjutkan.</div>
+    <div class="upd-actions">
+      <button id="upd-later" class="upd-btn secondary">Nanti</button>
+      <button id="upd-btn" class="primary upd-btn">Update</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="notifs"></div>
+<div id="off"></div>
+<script src="langs.js"></script>
+<script src="app.js"></script>
+<script src="chars.js"></script>
+<script src="pets.js"></script>
+<script src="voice.js"></script>
+<script src="viz.js"></script>
+<script src="xterm.js"></script>
+<script src="addon-fit.js"></script>
+<script src="term.js"></script>
+<script src="data.js"></script>
+<script src="panel.js"></script>
+<script src="adb.js"></script>
+<script src="nr.js"></script>
+<script src="lock.js"></script>
+</body>
+</html>

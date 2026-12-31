@@ -1,0 +1,91 @@
+.term{flex:1;min-height:0;display:flex;flex-direction:column;background:#0c0f12;position:relative}
+.tscreen{flex:1;min-height:0;overflow:hidden;padding:2px 4px}
+.tscreen .xterm{height:100%}
+.tkeys{display:flex;flex:none;overflow-x:auto;background:#1b2127}
+.tkeys button{flex:1;min-width:40px;padding:8px 6px;color:#e6edf3;font:12px monospace}
+.tkeys button.on{background:#0f766e}
+.term .tinstall{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#0f766e;color:#fff;padding:10px 18px;border-radius:8px;z-index:10}
+.tscreen,.tscreen *{touch-action:none}
+.tkeys{display:grid;grid-template-columns:repeat(13,1fr);overflow:visible}
+.tkeys button{min-width:0;padding:6px 0;font-size:11px}
+.tselect{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:#0c0f12}
+.tselbar{display:flex;gap:8px;justify-content:flex-end;padding:4px 8px;background:#1b2127;flex:none}
+.tselbar button{color:#fff;background:#0f766e;padding:5px 14px;border-radius:6px}
+.tselect pre,.tselect pre *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
+.tselect pre{flex:1;min-height:0;overflow:auto;padding:6px;color:#e6edf3;font:12px monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.tmain{flex:1;min-height:0;display:flex}
+.tscroll{width:22px;flex:none;position:relative;background:#151a1f;touch-action:none}
+.tscroll i{position:absolute;left:5px;width:12px;border-radius:6px;background:#8b98a5;pointer-events:none}
+
+/* ---------- v1.46: menu bar, tab, latar, preferensi ---------- */
+.term{background:transparent;isolation:isolate}
+.tbgimg,.tbgcol{position:absolute;inset:0;pointer-events:none;z-index:0}
+.tbgimg{background:center/cover no-repeat;display:none}
+.term>.tmenu,.term>.ttabs,.term>.tmain,.term>.tkeys{position:relative;z-index:1}
+.tmenu{display:flex;flex:none;background:#171c21;border-bottom:1px solid #2a323a;overflow-x:auto}
+.tmenu button{padding:5px 11px;color:#d6dde4;font:13px system-ui,sans-serif;white-space:nowrap}
+.tmenu button:active{background:#2c3640}
+.ttabs{display:none;flex:none;gap:2px;padding:3px 4px 0;background:#12161a;overflow-x:auto}
+.ttab{display:flex;align-items:center;background:#1b2127;border-radius:6px 6px 0 0;flex:none}
+.ttab.on{background:#0f766e}
+.ttab button{color:#e6edf3;font:12px system-ui,sans-serif;padding:5px 8px}
+.ttab button:last-child{padding:5px 8px 5px 2px;opacity:.7}
+.ttabs .tnew{color:#e6edf3;font:16px system-ui;padding:2px 10px;flex:none}
+.tscreens{flex:1;min-width:0;min-height:0;position:relative}
+.tscreens .tscreen{position:absolute;inset:0;flex:none}
+.tscreen .xterm-viewport,.tscreen .xterm,.tscreen .xterm-screen{background:transparent!important}
+.tkeys{background:#1b2127f0}
+.tscroll{background:#151a1f80}
+body .win.tclear{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body .win.tclear>.body{background:transparent!important}
+/* jendela Terminal Preferences */
+.tptabs{display:flex;flex:none;gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tptabs button{padding:7px 13px;border-radius:6px 6px 0 0;white-space:nowrap}
+.tptabs button.on{background:var(--accent);color:#fff}
+.tpbody{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:14px}
+.tpsec{display:flex;flex-direction:column;gap:7px}
+.tpsec>b{font-size:13px}
+.tpchoice{display:flex;flex-wrap:wrap;gap:6px}
+.tpchoice button,.tpcheck,.tpwide,.tpstep button{padding:6px 12px;border:1px solid var(--line);border-radius:6px}
+.tpchoice button.on,.tpcheck.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.tpcheck,.tpwide{align-self:flex-start}
+.tpstep{display:flex;align-items:center;gap:12px}
+.tpstep span{min-width:52px;text-align:center}
+.tprange{display:flex;align-items:center;gap:10px}
+.tprange input{flex:1}
+.tpnote{color:var(--mute);font-size:12px}
+.tpschemes{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.tpschemes button{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;text-align:left}
+.tpschemes button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tpsw{width:26px;height:26px;border-radius:5px;display:grid;place-items:center;font:700 13px monospace;font-style:normal;flex:none;border:1px solid #8884}
+.tphex{display:flex;align-items:center;gap:8px}
+.tphex span{width:90px}
+.tphex input{width:100px;border:1px solid var(--line);border-radius:5px;padding:5px 7px;font:13px monospace}
+.tpchip{width:26px;height:26px;border-radius:5px;border:1px solid #8886;flex:none}
+.tpfiles{display:flex;flex-direction:column;gap:6px}
+.tpup{align-self:flex-start;padding:5px 10px;border:1px solid var(--line);border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:210px;overflow:auto}
+.tptile{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.tptile img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;background:#0004}
+.tptile svg{font-size:34px}
+.tptile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+
+/* ---------- v1.48: Panduan descer (Bantuan) ---------- */
+.tguide .tselbar{align-items:center;justify-content:space-between}
+.tguide .tselbar b{color:#e6edf3;font:14px system-ui,sans-serif}
+.tgbody{flex:1;min-height:0;overflow:auto;padding:8px 12px 18px;color:#e6edf3;font:13px/1.45 system-ui,sans-serif;-webkit-overflow-scrolling:touch}
+.tgbody h3{margin:16px 0 4px;font-size:14px;color:#5eead4}
+.tgbody p{margin:0 0 8px;opacity:.85;white-space:pre-line}
+.tgnote{padding:6px 10px;border-radius:6px;background:#1b2127;font-size:12px;opacity:.9}
+.tgrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid #2a323a}
+.tgrow code{grid-column:1/2;font:12.5px monospace;color:#f5d90a;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.tgrow span{grid-column:1/2;font-size:12px;opacity:.75}
+.tgbtn{grid-column:2/3;grid-row:1/3;display:flex;gap:6px}
+.tgbtn button,.tgopen{padding:6px 12px;border:1px solid #3a4651;border-radius:6px;color:#e6edf3;font:12px system-ui,sans-serif;white-space:nowrap}
+.tgbtn button.go{background:#0f766e;border-color:#0f766e;color:#fff}
+.tgopen{margin:2px 0 6px;background:#1b2127}
+
+.tscreens.kbpan{overflow-x:hidden;overflow-y:scroll}
+.tscreens.kbpan .tscreen{bottom:auto;height:var(--fullh)}
+.tscreens.kbpan::-webkit-scrollbar{width:6px}
+.tscreens.kbpan::-webkit-scrollbar-thumb{background:#8b9bb0;border-radius:3px}

@@ -1,0 +1,5 @@
+build/
+.gradle/
+signing.properties
+*.iml
+.DS_Store

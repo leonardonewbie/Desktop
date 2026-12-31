@@ -1,0 +1,82 @@
+@font-face{font-family:LModern;src:url(f_modern.ttf)}
+@font-face{font-family:LInter;src:url(f_tipis.ttf)}
+@font-face{font-family:LBulat;src:url(f_bulat.ttf)}
+@font-face{font-family:LElegan;src:url(f_elegan.ttf)}
+.f-modern{--lf:LModern,system-ui}.f-tipis{--lf:LInter,system-ui}.f-bulat{--lf:LBulat,system-ui}.f-elegan{--lf:LElegan,serif}
+#lock{position:fixed;inset:0;z-index:99000;overflow:hidden;touch-action:none;color:#fff;text-shadow:0 2px 12px #0009;transition:opacity calc(.36s*var(--anim,1)),transform calc(.36s*var(--anim,1)) cubic-bezier(.4,0,.2,1)}
+#lock.gone{opacity:0;transform:translateY(-14%)}
+#lock .lbg,#lock .lshade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#lock .lbg{transition:filter calc(.3s*var(--anim,1)),transform calc(.3s*var(--anim,1))}
+#lock .lshade{background:linear-gradient(#0005,#0000 35%,#0000 60%,#0009)}
+#lock.authing .lbg{filter:blur(22px) brightness(.6);transform:scale(1.08)}
+#lock.authing .lfront{display:none}
+#lock .lfront{position:absolute;inset:0;transition:transform calc(.28s*var(--anim,1)),opacity calc(.28s*var(--anim,1))}
+#lock .lclock{position:absolute;left:0;right:0;top:6vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+#lock .ltime{font-family:var(--lf);font-size:clamp(64px,20vh,150px);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;justify-content:center;text-shadow:0 2px 20px #0008}
+#lock .ltime i{font-style:normal}
+#lock .ltime small{font-size:.22em;margin-left:.4em;font-weight:400;opacity:.9}
+#lock .ldate{font-family:var(--lf);font-size:clamp(14px,3.4vh,20px);margin-top:8px;letter-spacing:.01em;opacity:.95;text-shadow:0 1px 8px #0007}
+#lock .f-modern .ltime{flex-direction:row;align-items:baseline;font-size:clamp(64px,20vh,150px);line-height:1}
+#lock .f-modern .ltime i{display:inline}
+#lock .f-modern .ltime .lmin{color:inherit}
+#lock .f-modern .ltime small{margin:0 0 0 .4em;font-size:.22em}
+#lock .f-modern .ldate{text-transform:none;letter-spacing:.01em;font-size:clamp(14px,3.4vh,20px);margin-top:8px}
+#lock{font-family:system-ui,sans-serif}
+#lock .lhint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;opacity:.9;white-space:nowrap}
+#lock .lhint .up{width:10px;height:10px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg);animation:lup 1.6s ease-in-out infinite;animation-duration:calc(1.6s*var(--anim,1))}
+#lock .lhint .dot{width:12px;height:12px;border-radius:50%;background:#fff;animation:ldot 1.6s ease-in-out infinite;animation-duration:calc(1.6s*var(--anim,1))}
+@keyframes lup{50%{translate:0 -6px;opacity:.4}}
+@keyframes ldot{50%{scale:.6;opacity:.4}}
+#lock .lauth{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+#lock .lfield{display:flex;width:min(320px,80vw);border-radius:24px;background:#fff2;border:1px solid #fff5;backdrop-filter:blur(14px)}
+#lock .lfield input{flex:1;min-width:0;padding:10px 16px;color:#fff}
+#lock .lfield input::placeholder{color:#fffa}
+#lock .lfield button{width:44px;color:#fff}
+#lock .lmsg{min-height:18px;font-size:13px;color:#ffb4b4}
+#lock .lcancel{color:#fff;font-size:13px;opacity:.8}
+#lock .shake{animation:lshake .35s;animation-duration:calc(.35s*var(--anim,1))}
+@keyframes lshake{25%{translate:-10px}75%{translate:10px}}
+.lform{display:flex;flex-direction:column;gap:8px}
+.lform input{padding:9px 12px;border:1px solid var(--line);border-bottom:2px solid var(--accent);border-radius:6px}
+.lfonts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:none}
+.lfonts button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid var(--line);border-radius:8px}
+.lfonts button.on{border-color:var(--accent);background:var(--hover)}
+.lfonts span{font-family:var(--lf);font-size:22px}
+
+#widgets .big{font-family:LModern,system-ui}
+.spec{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:12px;border-bottom:1px solid var(--line)}
+.spec:last-child{border:0}.spec span{color:var(--mute);flex:none}.spec em{font-style:normal;text-align:right;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+#lock .f-modern .ltime{font-variant-numeric:tabular-nums}
+.foot{gap:8px}.foot .who{min-width:0;overflow:hidden;white-space:nowrap}
+.foot .acts2{display:flex;flex:none;gap:2px}.foot .acts2 button{width:34px;height:32px;justify-content:center;font-size:16px}
+html.lockv body>*:not(#lock):not(#toast){visibility:hidden!important}
+html.lockv #lock.authing .lshade{background:#000a}
+
+/* halaman pengaturan posisi jam */
+.lcprev{position:relative;width:100%;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:#000;flex:none}
+.lcpbg{position:absolute;inset:0}
+.lcpclock{position:absolute;left:50%;top:10%;transform:translate(-50%,-50%);color:#fff;font-weight:300;line-height:1;text-shadow:0 2px 14px #0008;touch-action:none;cursor:move;user-select:none;white-space:nowrap}
+.lcsize{display:flex;align-items:center;gap:10px}
+.lcsize input{flex:1}
+.lcbtns{display:flex;gap:8px}
+.lcbtns button{height:32px;padding:0 16px}
+
+/* baterai cincin, kanan atas */
+#lock .lbatt{position:absolute;right:24px;top:20px;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+#lock .lbatt[hidden]{display:none}
+#lock .lring{--c:#fff;position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
+#lock .lring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--lv)*1%),#ffffff33 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
+#lock .lring::after{content:"";position:absolute;inset:0;border-radius:50%;background:#0003;z-index:-1}
+#lock .lring b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#lock .lbatt small{font-size:11px;opacity:.9}
+#lock .low .lring{--c:#ff6b6b}
+#lock .charging .lring{--c:#4ade80;animation:lcharge 1.8s ease-in-out infinite;animation-duration:calc(1.8s*var(--anim,1))}
+#lock .charging .lring b::before{content:"⚡";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font-size:9px}
+@keyframes lcharge{50%{box-shadow:0 0 18px 3px #4ade8088}}
+/* efek halus saat muncul (pakai translate/scale agar posisi jam tersimpan tidak tertimpa) */
+#lock .lclock{animation:lrise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-duration:calc(.7s*var(--anim,1))}
+#lock .lhint,#lock .lbatt{animation:lfade .9s ease backwards;animation-duration:calc(.9s*var(--anim,1))}
+#lock .lbg{animation:lzoom 1.4s cubic-bezier(.2,.7,.2,1) backwards;animation-duration:calc(1.4s*var(--anim,1))}
+@keyframes lrise{from{opacity:0;translate:0 18px}}
+@keyframes lfade{from{opacity:0}}
+@keyframes lzoom{from{scale:1.08}}

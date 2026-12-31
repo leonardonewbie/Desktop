@@ -1,0 +1,111 @@
+import java.security.KeyStore
+import java.security.MessageDigest
+import java.security.SecureRandom
+import javax.crypto.Cipher
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+// Sertifikat asli yang tertulis di smali. Saat build diganti otomatis dengan
+// sertifikat keystore di signing.properties.
+def CERT = 'C8D9C369F05F06FEDAC7E5A324CEF6C429C720A8EA56297965A9B32C76A21CC6'.toLowerCase()
+def ENCRYPTED = ['app.js', 'index.html']   // Bridge.ENCRYPTED_CORE
+
+def apktool  = findProperty('apktool')  ?: 'apktool'
+def aapt2    = findProperty('aapt2')    ?: '/usr/bin/aapt2'
+def zipalign = findProperty('zipalign') ?: 'zipalign'
+def apksign  = findProperty('apksigner') ?: 'apksigner'
+
+def stage    = file("$buildDir/stage")
+def unsigned = file("$buildDir/tmp/unsigned.apk")
+def aligned  = file("$buildDir/tmp/aligned.apk")
+def signed   = file("$buildDir/outputs/DesktopLauncher.apk")
+
+def signing = new Properties()
+def signingFile = file('signing.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+// Password dari build.sh (sudah lolos cek keytool) didahulukan
+if (System.getenv('KS_PASS')) signing.storePassword = System.getenv('KS_PASS')
+
+tasks.register('checkKey') {
+    doLast {
+        if (!signing.storeFile || !signing.keyAlias || !signing.storePassword)
+            throw new GradleException('Isi signing.properties dulu (lihat signing.properties.example)')
+        def ks = KeyStore.getInstance(file(signing.storeFile), signing.storePassword.toCharArray())
+        def cert = ks.getCertificate(signing.keyAlias)
+        if (cert == null) throw new GradleException("Alias '${signing.keyAlias}' tidak ada di keystore")
+        def sha = MessageDigest.getInstance('SHA-256').digest(cert.encoded).encodeHex().toString()
+        if (sha != CERT)
+            logger.lifecycle("PERINGATAN: kunci berbeda dari kunci asli. APK tidak bisa menimpa versi lama.\n  sertifikat dipakai: $sha")
+        project.ext.certSha = sha
+    }
+}
+
+tasks.register('stage', Sync) {
+    dependsOn 'checkKey'
+    from(projectDir) {
+        include 'AndroidManifest.xml', 'apktool.yml', 'assets/**', 'res/**', 'smali*/**', 'original/**'
+        exclude 'res/**/$*'   // sisa nama lama yang ditolak aapt2
+    }
+    into stage
+    outputs.upToDateWhen { false }
+    doLast {
+        def sha = project.ext.certSha
+        // Tanam sertifikat keystore ke SignatureGuard (hanya di salinan build/stage)
+        def patched = 0
+        fileTree(stage) { include 'smali*/**/*.smali' }.each { f ->
+            def t = f.getText('UTF-8')
+            if (t.contains(CERT.toUpperCase())) {
+                f.write(t.replace(CERT.toUpperCase(), sha.toUpperCase()), 'UTF-8')
+                patched++
+            }
+        }
+        if (patched == 0) throw new GradleException('Sertifikat lama tidak ditemukan di smali')
+
+        def key = MessageDigest.getInstance('SHA-256')
+            .digest((sha + 'DesktopLauncher.AssetKey.v1').getBytes('UTF-8'))
+        ENCRYPTED.each { name ->
+            def plain = new File(stage, "assets/$name")
+            if (!plain.exists()) {
+                if (sha == CERT) return   // pakai .enc yang sudah ada
+                throw new GradleException("assets/$name tidak ada, tidak bisa dienkripsi ulang")
+            }
+            byte[] iv = new byte[12]
+            new SecureRandom().nextBytes(iv)
+            def c = Cipher.getInstance('AES/GCM/NoPadding')
+            c.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, 'AES'), new GCMParameterSpec(128, iv))
+            new File(stage, "assets/${name}.enc").withOutputStream {
+                it.write(iv)
+                it.write(c.doFinal(plain.bytes))
+            }
+        }
+    }
+}
+
+tasks.register('apktoolBuild', Exec) {
+    dependsOn 'stage'
+    doFirst { unsigned.parentFile.mkdirs() }
+    commandLine apktool, 'b', '--use-aapt2', '-a', aapt2, stage.path, '-o', unsigned.path
+}
+
+tasks.register('align', Exec) {
+    dependsOn 'apktoolBuild'
+    commandLine zipalign, '-p', '-f', '4', unsigned.path, aligned.path
+}
+
+tasks.register('assembleApk', Exec) {
+    dependsOn 'align'
+    doFirst {
+        signed.parentFile.mkdirs()
+        environment 'KS_PASS', signing.storePassword
+        environment 'KEY_PASS', signing.keyPassword ?: signing.storePassword
+    }
+    commandLine apksign, 'sign', '--ks', signing.storeFile ?: '', '--ks-key-alias', signing.keyAlias ?: '',
+        '--ks-pass', 'env:KS_PASS', '--key-pass', 'env:KEY_PASS', '--out', signed.path, aligned.path
+    doLast {
+        exec { commandLine apksign, 'verify', signed.path }
+        println "APK jadi: $signed"
+    }
+}
+
+tasks.register('clean', Delete) { delete buildDir }
+defaultTasks 'assembleApk'

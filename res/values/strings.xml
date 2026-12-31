@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">Menampilkan notifikasi HP di desktop launcher, mendeteksi aplikasi yang sedang terbuka, menjalankan tombol Daya dan Tutup aplikasi lain, mematikan layar HP, serta menampilkan kursor di atas aplikasi lain. Tidak ada data yang dikirim ke mana pun.</string>
+    <string name="app_name">Desktop Launcher</string>
+</resources>

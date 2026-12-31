@@ -1,0 +1,28 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: DesktopLauncher.apk
+compressionType: false
+doNotCompress:
+- resources.arsc
+- mp4
+- jpg
+- mp3
+- assets/proot/libandroid-shmem.so
+- ogg
+isFrameworkApk: false
+packageInfo:
+  forcedPackageId: '127'
+  renameManifestPackage: null
+sdkInfo:
+  minSdkVersion: '26'
+  targetSdkVersion: '28'
+sharedLibrary: false
+sparseResources: false
+unknownFiles: {}
+usesFramework:
+  ids:
+  - 1
+  tag: null
+version: 2.7.0-dirty
+versionInfo:
+  versionCode: '247'
+  versionName: '1.247'

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="drawable" name="ic_bg__0" id="0x7f010000" />
+    <public type="drawable" name="ic_bg__1" id="0x7f010001" />
+    <public type="drawable" name="ic_fg__0" id="0x7f010002" />
+    <public type="drawable" name="ic_bg" id="0x7f010003" />
+    <public type="drawable" name="ic_fg" id="0x7f010004" />
+    <public type="mipmap" name="ic_app" id="0x7f020000" />
+    <public type="string" name="a11y_desc" id="0x7f030000" />
+    <public type="string" name="app_name" id="0x7f030001" />
+    <public type="xml" name="notif_access" id="0x7f040000" />
+</resources>

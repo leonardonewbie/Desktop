@@ -1,0 +1,5 @@
+# Salin jadi signing.properties, isi dengan keystore ASLI aplikasi.
+storeFile=/root/keystore/rilis.jks
+storePassword=
+keyAlias=
+keyPassword=
