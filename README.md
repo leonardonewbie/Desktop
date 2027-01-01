@@ -1,98 +1,91 @@
+<div align="center">
+
+<img src="docs/icon.png" width="128" alt="Ikon Desktop Launcher">
+
 # Desktop Launcher
 
-**Desktop Launcher** (`id.desk.launcher`) adalah aplikasi Android yang memberikan pengalaman desktop tradisional langsung di perangkat mobile. Aplikasi ini menghadirkan antarmuka mirip Windows/Linux dengan desktop, taskbar, menu Start, dan widget—semuanya terintegrasi dalam satu launcher yang dapat dikustomisasi.
+**Ubah HP Android-mu jadi desktop bergaya PC.**
 
-## Tujuan
+[![Rilis](https://img.shields.io/github/v/release/leonardonewbie/Desktop?style=for-the-badge&color=22d3ee&label=rilis)](https://github.com/leonardonewbie/Desktop/releases/latest)
+[![Unduhan](https://img.shields.io/github/downloads/leonardonewbie/Desktop/total?style=for-the-badge&color=34d399&label=unduhan)](https://github.com/leonardonewbie/Desktop/releases)
+[![Star](https://img.shields.io/github/stars/leonardonewbie/Desktop?style=for-the-badge&color=fbbf24&label=star)](https://github.com/leonardonewbie/Desktop/stargazers)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)
 
-Menyediakan lingkungan desktop yang familiar dan produktif di smartphone, memungkinkan pengguna untuk:
-- Mengelola file dan folder dengan File Explorer
-- Menjalankan aplikasi melalui desktop dan menu Start
-- Menggunakan widgets untuk informasi realtime
-- Personalisasi wallpaper, lockscreen, tema, dan suara
-- Merekam dan menangkap layar
-- Mengakses tools terminal dan pengembang
-- Mengelola cadangan dan restore data
+### [⬇️ Unduh APK terbaru](https://github.com/leonardonewbie/Desktop/releases/latest)
 
-## Fitur Utama
+<img src="docs/desktop.png" width="90%" alt="Tampilan desktop">
 
-### Desktop & Taskbar
-- **Desktop** dengan ikon aplikasi yang dapat diatur
-- **Taskbar** di bawah dengan notifikasi dan indikator sistem
-- **Menu Start** untuk akses cepat ke aplikasi dan pengaturan
-- **Search** untuk menemukan aplikasi atau file
+</div>
 
-### Personalisasi
-- **Wallpaper** (foto atau video) untuk desktop dan lockscreen
-- **Tema** dengan berbagai pilihan warna dan gaya
-- **Font** customizable di berbagai ukuran
-- **Suara** (nada dering, notifikasi, efek) yang dapat dipersonalisasi
-- **Lockscreen** dengan widget dan kontrol media
+## 📸 Cuplikan
 
-### Manajemen File
-- **File Explorer** dengan dukungan penjelajahan folder lengkap
-- **Trash/Recycle Bin** untuk file yang dihapus
-- **Context menu** untuk operasi file (copy, paste, rename, delete)
-- **Drag & drop** untuk memindahkan file antar folder atau ke aplikasi
+| Setelan gaya Windows 11 | Pencarian setelan |
+|:---:|:---:|
+| <img src="docs/setelan.png" alt="Setelan"> | <img src="docs/pencarian.png" alt="Pencarian"> |
+| **Atur wallpaper** | **Kunci layar** |
+| <img src="docs/wallpaper.png" alt="Atur wallpaper"> | <img src="docs/kunci.png" alt="Kunci layar"> |
 
-### Widget & Monitor
-- **Media Player** widget dengan kontrol playback dan metadata
-- **Online Users** status dengan indikator koneksi
-- **System Info** untuk melihat performa dan kondisi perangkat
-- **Battery Monitor** dengan notifikasi pengisian dan batas daya
+<sub>Cuplikan dibuat dari antarmuka aplikasi di browser dengan data contoh.</sub>
 
-### Recording & Screenshot
-- **Screen Recording** untuk merekam aktivitas layar
-- **Screenshot** untuk tangkap momen penting
-- **Video Playback** dengan kontrol frame-by-frame
+## 🎬 Review & Tutorial
 
-### Pengaturan & Maintenance
-- **Pengaturan Umum** untuk konfigurasi launcher
-- **Data Tambahan** untuk instalasi tools tambahan
-- **Pembersih** untuk membersihkan cache dan file sementara
-- **Backup & Restore** untuk menyimpan dan mengembalikan pengaturan
-- **Pembaruan Aplikasi** untuk upgrade ke versi terbaru
+Lihat video review lengkap dan tutorial pemakaian Desktop Launcher:
 
-### Integrasi & Tools
-- **Terminal** (Kali Linux proot) untuk akses command-line
-- **9Router** untuk deteksi kunci WiFi
-- **ADB** untuk debugging Android
-- **Admin Panel** untuk manajemen server dan proyekproyek
-- **Browser** dengan mode desktop dan tab management
+[![Tonton Review & Tutorial Desktop Launcher](docs/review.jpg)](https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4)
 
-### Audio & Suara
-- **Nada Dering** untuk notifikasi berbeda
-- **Suara Human** (custom voice) untuk pengumuman
-- **Sound Effects** untuk interaksi UI
-- **Charger Alert** dengan suara notifikasi saat pengisian
+📺 **[Tonton video: Review Desktop Launcher (MP4)](https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4)** — video yang sama juga tercantum di rilis [Review & Tutorial](https://github.com/leonardonewbie/Desktop/releases/tag/Review).
 
-## Spesifikasi Teknis
+<sub>Video review berdurasi ±3 menit, di-host di GitHub Releases (±18 MB). Klik gambar atau tautan untuk menonton/mengunduh.</sub>
 
-- **Package ID**: `id.desk.launcher`
-- **Min Android**: 8.0 (API 26)
-- **Target SDK**: 28
-- **Arsitektur**: arm64
-- **Ukuran**: ~11.8 MB
+## ✨ Fitur
 
-## Review & Tutorial
+- 🖥️ **Desktop ala PC:** ikon, taskbar, menu Mulai, jendela yang bisa digeser, dan gaya Windows, macOS, iPhone, atau Linux.
+- 🖼️ **Wallpaper foto & video:** atur posisi, zoom, rotasi, dan cermin, untuk desktop dan kunci layar.
+- 🔒 **Kunci layar:** usap, ketuk, atau kata sandi, dengan pilihan gaya jam.
+- ⚙️ **Setelan rapi:** ikon per fitur dan pencarian cepat.
+- 📁 **Alat bawaan:** File Explorer, Task Manager, Pembersih, kalender, jam, dan widget.
+- 🎥 **Tangkap & rekam layar.**
+- 🐧 **Terminal Kali, ADB, dan Admin Panel** untuk pengguna tingkat lanjut.
+- 💾 **Cadangan & restore** tampilan dalam satu berkas ZIP.
 
-Tonton video review lengkap untuk melihat Desktop Launcher dalam aksi:
+## 🎯 Kegunaan & manfaat
 
-📺 **[Review Desktop Launcher - Video Tutorial](https://github.com/leonardonewbie/Desktop/releases/download/Review/Review_Desktop_Launcher_Gemini.mp4)**
+| Untuk | Manfaat |
+|---|---|
+| Pengguna harian | Aplikasi dan berkas tertata seperti di komputer |
+| Pelajar & pekerja | Beberapa jendela dan pengelola berkas dalam satu layar |
+| Penggemar kustomisasi | Tampilan bisa disesuaikan dan dicadangkan |
+| Developer | Terminal dan alat jaringan langsung dari HP |
 
-Video ini mencakup:
-- Overview fitur utama
-- Demo penggunaan sehari-hari
-- Tips & trik pengaturan
-- Integrasi dan tools tambahan
+## 📲 Pemasangan
 
-## Screenshot & Demo
+1. Unduh APK dari halaman [Releases](https://github.com/leonardonewbie/Desktop/releases/latest).
+2. Izinkan pemasangan dari sumber tersebut, lalu pasang.
+3. Buka aplikasi dan jadikan launcher default bila mau.
 
-Aplikasi ini dirancang untuk memberikan pengalaman desktop yang imersif di layar smartphone dengan responsivitas penuh terhadap sentuhan, keyboard, dan interaksi multi-touch.
+## 🔐 Keamanan & privasi
 
-## Lisensi & Privasi
+Aplikasi ini meminta banyak izin. Berikan hanya untuk fitur yang kamu pakai.
 
-Aplikasi ini bersifat private dan dikembangkan khusus. Semua fitur dirancang dengan mempertimbangkan keamanan dan privasi pengguna.
+| Izin | Dipakai untuk |
+|---|---|
+| Semua berkas | File Explorer, wallpaper, cadangan |
+| SMS & telepon | Aplikasi Pesan dan panggilan masuk |
+| Notifikasi & aksesibilitas | Pusat notifikasi dan kursor |
+| Kamera, mikrofon, rekam layar | Kamera, perintah suara, perekam |
 
----
+Launcher mengirim **status online anonim**. Bisa dimatikan dengan menahan ikon 👨‍💻 di taskbar.
 
-**Desktop Launcher** — Bawa desktop ke genggaman Anda.
+Unduh hanya dari repo ini. Setiap rilis mencantumkan **SHA-256** agar berkas bisa dicocokkan, dan kamu boleh memindainya di [VirusTotal](https://www.virustotal.com/).
+
+## 🤝 Kolaborasi
+
+Dikembangkan oleh [@leonardonewbie](https://github.com/leonardonewbie) dengan bantuan **Claude** (AI buatan Anthropic) untuk sebagian fitur dan dokumentasi.
+
+Suka dengan proyek ini? Klik **⭐ Star** di kanan atas.
+
+## 📈 Pertumbuhan
+
+<div align="center">
+<img src="docs/stars.svg" width="100%" alt="Grafik pertumbuhan star">
+</div>
